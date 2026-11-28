@@ -1,0 +1,317 @@
+/* ======================================================
+   Menu Section Styles
+   Ceylon Bloom Café
+   ------------------------------------------------------
+   Design system — consistent with Navbar, Hero & About:
+     --m-ivory     : warm ivory bg       #F6F1E8
+     --m-surface   : card surface        #FCF9F4
+     --m-green     : forest green        #263D32
+     --m-green-dk  : deep hover green    #1b2e25
+     --m-gold      : muted gold          #C49A62
+     --m-muted     : body text           #5C5247
+     --m-border    : subtle card border  rgba(38, 61, 50, 0.10)
+   ====================================================== */
+
+.menu {
+  --m-ivory:      #F6F1E8;
+  --m-surface:    #FCF9F4;
+  --m-green:      #263D32;
+  --m-green-dk:   #1b2e25;
+  --m-gold:       #C49A62;
+  --m-muted:      #5C5247;
+  --m-border:     rgba(38, 61, 50, 0.10);
+  --m-transition: 0.32s ease;
+
+  background-color: var(--m-ivory);
+  padding: 6.5rem 6rem 7rem;
+  position: relative;
+}
+
+/* ══════════════════════════════════════
+   Header
+══════════════════════════════════════ */
+.menu__header {
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.menu__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--m-gold);
+}
+
+.menu__eyebrow-line {
+  display: inline-block;
+  width: 2rem;
+  height: 1.5px;
+  background-color: var(--m-gold);
+  border-radius: 2px;
+}
+
+.menu__heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--m-green);
+  letter-spacing: -0.01em;
+}
+
+.menu__heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--m-gold);
+}
+
+.menu__description {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--m-muted);
+  max-width: 48ch;
+}
+
+/* ══════════════════════════════════════
+   Category Filter Bar
+══════════════════════════════════════ */
+.menu__filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 3.25rem;
+}
+
+.menu__filter-btn {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--m-green);
+  background-color: transparent;
+  border: 1.5px solid rgba(38, 61, 50, 0.22);
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color var(--m-transition),
+    color            var(--m-transition),
+    border-color     var(--m-transition),
+    transform        var(--m-transition),
+    box-shadow       var(--m-transition);
+}
+
+.menu__filter-btn:hover {
+  border-color: var(--m-green);
+  transform: translateY(-1px);
+}
+
+.menu__filter-btn:focus-visible {
+  outline: 2px solid var(--m-gold);
+  outline-offset: 3px;
+}
+
+.menu__filter-btn--active {
+  background-color: var(--m-green);
+  color: var(--m-ivory);
+  border-color: var(--m-green);
+  box-shadow: 0 4px 14px rgba(38, 61, 50, 0.18);
+}
+
+/* ══════════════════════════════════════
+   Card Grid — 3 cols desktop
+══════════════════════════════════════ */
+.menu__grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.25rem;
+}
+
+/* ── Individual Card ── */
+.menu__card {
+  background-color: var(--m-surface);
+  border: 1px solid var(--m-border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(38, 61, 50, 0.05);
+  transition:
+    transform    var(--m-transition),
+    box-shadow   var(--m-transition),
+    border-color var(--m-transition);
+  animation: menuCardFade 0.4s ease both;
+}
+
+.menu__card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(196, 154, 98, 0.45);
+  box-shadow: 0 18px 42px rgba(38, 61, 50, 0.12);
+}
+
+/* ── Card Image Container ── */
+.menu__card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #EAE2D3;
+}
+
+.menu__card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.menu__card:hover .menu__card-image {
+  transform: scale(1.06);
+}
+
+/* Decorative category pill on top-left of image */
+.menu__card-badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m-ivory);
+  background-color: rgba(38, 61, 50, 0.88);
+  backdrop-filter: blur(4px);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 154, 98, 0.45);
+}
+
+/* ── Card Body ── */
+.menu__card-body {
+  padding: 1.5rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.menu__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.menu__card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--m-green);
+  line-height: 1.3;
+}
+
+.menu__card-price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--m-gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.menu__card-desc {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--m-muted);
+}
+
+/* ══════════════════════════════════════
+   Subtle Animation & Reduced Motion
+══════════════════════════════════════ */
+@keyframes menuCardFade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__card {
+    animation: none;
+  }
+
+  .menu__card:hover,
+  .menu__filter-btn:hover {
+    transform: none;
+  }
+
+  .menu__card:hover .menu__card-image {
+    transform: none;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Tablet (≤ 1024px)
+   Two-column grid
+══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .menu {
+    padding: 5rem 3rem 5.5rem;
+  }
+
+  .menu__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Mobile (≤ 768px)
+   Single-column layout
+══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .menu {
+    padding: 4rem 1.5rem 4.5rem;
+  }
+
+  .menu__filters {
+    gap: 0.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .menu__filter-btn {
+    font-size: 0.72rem;
+    padding: 0.5rem 1.1rem;
+  }
+
+  .menu__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

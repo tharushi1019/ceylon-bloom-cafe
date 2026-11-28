@@ -1,0 +1,322 @@
+/* ======================================================
+   Footer Component Styles
+   Ceylon Bloom Café
+   ------------------------------------------------------
+   Palette:
+     --f-green     : forest green bg     #263D32
+     --f-green-dk  : deeper green bar    #1D3027
+     --f-ivory     : warm ivory text     #F6F1E8
+     --f-ivory-dim : muted ivory copy    rgba(246, 241, 232, 0.78)
+     --f-gold      : muted gold accent   #C49A62
+     --f-border    : subtle divider      rgba(196, 154, 98, 0.22)
+   ====================================================== */
+
+.footer {
+  --f-green:      #263D32;
+  --f-green-dk:   #1D3027;
+  --f-ivory:      #F6F1E8;
+  --f-ivory-dim:  rgba(246, 241, 232, 0.78);
+  --f-gold:       #C49A62;
+  --f-border:     rgba(196, 154, 98, 0.22);
+  --f-transition: 0.3s ease;
+
+  background-color: var(--f-green);
+  color: var(--f-ivory);
+  border-top: 2px solid var(--f-gold);
+}
+
+/* ══════════════════════════════════════
+   Main 4-Column Grid
+══════════════════════════════════════ */
+.footer__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4.5rem 2rem 3.5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1.1fr 0.9fr;
+  gap: 3rem;
+}
+
+/* ── Brand Column ── */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.footer__logo-icon {
+  color: var(--f-gold);
+  flex-shrink: 0;
+  transition: transform 0.5s ease;
+}
+
+.footer__logo:hover .footer__logo-icon {
+  transform: rotate(15deg);
+}
+
+.footer__logo-text {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--f-ivory);
+  letter-spacing: 0.01em;
+}
+
+.footer__logo-text em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--f-gold);
+}
+
+.footer__tagline {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--f-ivory-dim);
+  max-width: 34ch;
+}
+
+/* Socials */
+.footer__socials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.footer__socials-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--f-gold);
+}
+
+.footer__social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.footer__social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--f-ivory);
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--f-border);
+  border-radius: 999px;
+  transition:
+    background-color var(--f-transition),
+    border-color     var(--f-transition),
+    color            var(--f-transition),
+    transform        var(--f-transition);
+}
+
+.footer__social-link:hover {
+  background-color: var(--f-gold);
+  border-color: var(--f-gold);
+  color: var(--f-green-dk);
+  transform: translateY(-2px);
+}
+
+/* ── Shared Column Headings ── */
+.footer__heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--f-gold);
+  letter-spacing: 0.02em;
+  margin-bottom: 1.15rem;
+}
+
+/* ── Quick Links ── */
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer__link {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--f-ivory-dim);
+  transition: color var(--f-transition), transform var(--f-transition);
+}
+
+.footer__link:hover {
+  color: var(--f-gold);
+  transform: translateX(4px);
+}
+
+/* ── Contact & Hours ── */
+.footer__address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.footer__info-item,
+.footer__hours-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--f-ivory-dim);
+}
+
+.footer__info-icon {
+  color: var(--f-gold);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.footer__inline-link {
+  color: var(--f-ivory-dim);
+  transition: color var(--f-transition);
+}
+
+.footer__inline-link:hover {
+  color: var(--f-gold);
+}
+
+.footer__hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.footer__hours-days {
+  display: block;
+  font-weight: 500;
+  color: var(--f-ivory);
+}
+
+.footer__hours-time {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--f-ivory-dim);
+}
+
+/* ══════════════════════════════════════
+   Bottom Copyright Bar
+══════════════════════════════════════ */
+.footer__bottom {
+  background-color: var(--f-green-dk);
+  border-top: 1px solid var(--f-border);
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  max-width: 100%;
+}
+
+.footer__copyright {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--f-ivory-dim);
+}
+
+.footer__back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--f-gold);
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--f-border);
+  border-radius: 999px;
+  transition:
+    background-color var(--f-transition),
+    color            var(--f-transition),
+    border-color     var(--f-transition),
+    transform        var(--f-transition);
+}
+
+.footer__back-top:hover {
+  background-color: var(--f-gold);
+  border-color: var(--f-gold);
+  color: var(--f-green-dk);
+  transform: translateY(-2px);
+}
+
+.footer__logo:focus-visible,
+.footer__link:focus-visible,
+.footer__social-link:focus-visible,
+.footer__inline-link:focus-visible,
+.footer__back-top:focus-visible {
+  outline: 2px solid var(--f-gold);
+  outline-offset: 3px;
+}
+
+/* ══════════════════════════════════════
+   Reduced Motion
+══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .footer__logo-icon,
+  .footer__social-link,
+  .footer__link,
+  .footer__back-top {
+    transition: none;
+  }
+
+  .footer__logo:hover .footer__logo-icon,
+  .footer__social-link:hover,
+  .footer__link:hover,
+  .footer__back-top:hover {
+    transform: none;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Tablet (≤ 1024px)
+══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .footer__container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+    padding: 4rem 2.5rem 3rem;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Mobile (≤ 640px)
+══════════════════════════════════════ */
+@media (max-width: 640px) {
+  .footer__container {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    padding: 3.5rem 1.5rem 2.5rem;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.25rem 1.5rem;
+  }
+}

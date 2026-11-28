@@ -1,0 +1,503 @@
+/* ======================================================
+   Contact Section Styles
+   Ceylon Bloom Café
+   ------------------------------------------------------
+   Design system:
+     --c-ivory     : warm ivory bg       #F6F1E8
+     --c-surface   : card surface        #FCF9F4
+     --c-green     : forest green        #263D32
+     --c-green-dk  : deep hover green    #1b2e25
+     --c-gold      : muted gold          #C49A62
+     --c-muted     : body text           #5C5247
+     --c-border    : subtle card border  rgba(38, 61, 50, 0.12)
+     --c-error     : validation error    #A63A3A
+   ====================================================== */
+
+.contact {
+  --c-ivory: #F6F1E8;
+  --c-surface: #FCF9F4;
+  --c-green: #263D32;
+  --c-green-dk: #1b2e25;
+  --c-gold: #C49A62;
+  --c-muted: #5C5247;
+  --c-border: rgba(38, 61, 50, 0.12);
+  --c-error: #A63A3A;
+  --c-transition: 0.3s ease;
+
+  background-color: var(--c-ivory);
+  padding: 6.5rem 6rem 7rem;
+  position: relative;
+}
+
+/* ══════════════════════════════════════
+   Header
+══════════════════════════════════════ */
+.contact__header {
+  max-width: 640px;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.contact__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.contact__eyebrow-line {
+  display: inline-block;
+  width: 2rem;
+  height: 1.5px;
+  background-color: var(--c-gold);
+  border-radius: 2px;
+}
+
+.contact__heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--c-green);
+  letter-spacing: -0.01em;
+}
+
+.contact__heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--c-gold);
+}
+
+.contact__description {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--c-muted);
+  max-width: 50ch;
+}
+
+/* ══════════════════════════════════════
+   Two-Column Grid
+══════════════════════════════════════ */
+.contact__grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+/* ══════════════════════════════════════
+   Left Column — Info Card & Map Placeholder
+══════════════════════════════════════ */
+.contact__info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact__card,
+.contact__form {
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  padding: 2.25rem;
+  box-shadow: 0 12px 32px rgba(38, 61, 50, 0.05);
+}
+
+.contact__card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--c-green);
+  margin-bottom: 0.65rem;
+}
+
+.contact__placeholder-note {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--c-muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact__detail {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.contact__icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background-color: rgba(196, 154, 98, 0.14);
+  color: var(--c-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--c-transition), color var(--c-transition);
+}
+
+.contact__detail:hover .contact__icon-box {
+  background-color: var(--c-green);
+  color: var(--c-ivory);
+}
+
+.contact__detail-label {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 0.2rem;
+}
+
+.contact__detail-value {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--c-muted);
+}
+
+/* Social Links */
+.contact__socials {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--c-border);
+}
+
+.contact__socials-label {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 0.75rem;
+}
+
+.contact__social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.contact__social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--c-green);
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(38, 61, 50, 0.22);
+  border-radius: 999px;
+  transition:
+    background-color var(--c-transition),
+    color var(--c-transition),
+    border-color var(--c-transition),
+    transform var(--c-transition);
+}
+
+.contact__social-link:hover {
+  background-color: var(--c-green);
+  color: var(--c-ivory);
+  border-color: var(--c-green);
+  transform: translateY(-2px);
+}
+
+.contact__social-link:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 2px;
+}
+
+/* Map Placeholder */
+.contact__map-placeholder {
+  background-color: rgba(38, 61, 50, 0.04);
+  border: 1.5px dashed rgba(196, 154, 98, 0.55);
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact__map-pin {
+  color: var(--c-gold);
+}
+
+.contact__map-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--c-green);
+}
+
+.contact__map-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--c-muted);
+  max-width: 36ch;
+}
+
+/* ══════════════════════════════════════
+   Right Column — Form
+══════════════════════════════════════ */
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.contact__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact__submit-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  background-color: rgba(166, 58, 58, 0.08);
+  border: 1px solid rgba(166, 58, 58, 0.3);
+  border-radius: 8px;
+  color: var(--c-error);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.contact__submit-error strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.contact__demo-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  background-color: rgba(196, 154, 98, 0.12);
+  border-left: 3px solid var(--c-gold);
+  border-radius: 0 6px 6px 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--c-muted);
+}
+
+.contact__demo-icon {
+  color: var(--c-gold);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.contact__success {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  background-color: rgba(38, 61, 50, 0.08);
+  border: 1px solid rgba(38, 61, 50, 0.25);
+  border-radius: 8px;
+  color: var(--c-green);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.contact__success strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.contact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.contact__label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--c-green);
+}
+
+.contact__required {
+  color: var(--c-gold);
+}
+
+.contact__input,
+.contact__textarea {
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: var(--c-green);
+  background-color: var(--c-ivory);
+  border: 1.5px solid rgba(38, 61, 50, 0.18);
+  border-radius: 6px;
+  padding: 0.75rem 0.95rem;
+  transition:
+    border-color var(--c-transition),
+    box-shadow var(--c-transition),
+    background-color var(--c-transition);
+}
+
+.contact__textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.contact__input::placeholder,
+.contact__textarea::placeholder {
+  color: rgba(92, 82, 71, 0.55);
+}
+
+.contact__input:focus,
+.contact__textarea:focus {
+  outline: none;
+  border-color: var(--c-gold);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(196, 154, 98, 0.18);
+}
+
+.contact__input--error {
+  border-color: var(--c-error);
+}
+
+.contact__error {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--c-error);
+}
+
+.contact__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  border-radius: 3px;
+  border: 1.5px solid var(--c-green);
+  background-color: var(--c-green);
+  color: var(--c-ivory);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(38, 61, 50, 0.2);
+  transition:
+    background-color var(--c-transition),
+    color var(--c-transition),
+    transform var(--c-transition),
+    box-shadow var(--c-transition);
+}
+
+.contact__submit:hover:not(:disabled) {
+  background-color: transparent;
+  color: var(--c-green);
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+
+.contact__submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.contact__submit:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 3px;
+}
+
+/* ══════════════════════════════════════
+   Reduced Motion
+══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+
+  .contact__icon-box,
+  .contact__social-link,
+  .contact__submit {
+    transition: none;
+  }
+
+  .contact__social-link:hover,
+  .contact__submit:hover {
+    transform: none;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Tablet (≤ 1024px)
+══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .contact {
+    padding: 5rem 3rem 5.5rem;
+  }
+
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Mobile (≤ 768px)
+══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .contact {
+    padding: 4rem 1.5rem 4.5rem;
+  }
+
+  .contact__card,
+  .contact__form {
+    padding: 1.5rem;
+  }
+
+  .contact__submit {
+    width: 100%;
+  }
+}

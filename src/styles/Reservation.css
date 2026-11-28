@@ -1,0 +1,343 @@
+/* ======================================================
+   Reservation Section Styles
+   Ceylon Bloom Café
+   ------------------------------------------------------
+   Palette:
+     --r-ivory     : warm ivory bg       #F6F1E8
+     --r-surface   : card surface        #FCF9F4
+     --r-green     : forest green        #263D32
+     --r-gold      : muted gold          #C49A62
+     --r-muted     : body text           #5C5247
+     --r-border    : subtle card border  rgba(38, 61, 50, 0.12)
+     --r-error     : validation error    #A63A3A
+   ====================================================== */
+
+.reservation {
+  --r-ivory:      #F6F1E8;
+  --r-surface:    #FCF9F4;
+  --r-green:      #263D32;
+  --r-gold:       #C49A62;
+  --r-muted:      #5C5247;
+  --r-border:     rgba(38, 61, 50, 0.12);
+  --r-error:      #A63A3A;
+  --r-transition: 0.3s ease;
+
+  background-color: var(--r-ivory);
+  padding: 6.5rem 6rem 4rem;
+  scroll-margin-top: 88px; /* prevent sticky 72px navbar from covering heading */
+  position: relative;
+}
+
+/* ══════════════════════════════════════
+   Header
+══════════════════════════════════════ */
+.reservation__header {
+  max-width: 640px;
+  margin: 0 auto 3rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.reservation__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--r-gold);
+}
+
+.reservation__eyebrow-line {
+  display: inline-block;
+  width: 2rem;
+  height: 1.5px;
+  background-color: var(--r-gold);
+  border-radius: 2px;
+}
+
+.reservation__heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--r-green);
+  letter-spacing: -0.01em;
+}
+
+.reservation__heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--r-gold);
+}
+
+.reservation__description {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--r-muted);
+  max-width: 52ch;
+}
+
+/* ══════════════════════════════════════
+   Card & Form
+══════════════════════════════════════ */
+.reservation__card {
+  max-width: 860px;
+  margin: 0 auto;
+  background-color: var(--r-surface);
+  border: 1px solid var(--r-border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 12px 32px rgba(38, 61, 50, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.reservation__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem 1.05rem;
+  background-color: rgba(196, 154, 98, 0.12);
+  border-left: 3px solid var(--r-gold);
+  border-radius: 0 6px 6px 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--r-muted);
+}
+
+.reservation__notice-icon {
+  color: var(--r-gold);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.reservation__success {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  background-color: rgba(38, 61, 50, 0.08);
+  border: 1px solid rgba(38, 61, 50, 0.25);
+  border-radius: 8px;
+  color: var(--r-green);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.reservation__success strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.reservation__submit-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  background-color: rgba(166, 58, 58, 0.08);
+  border: 1px solid rgba(166, 58, 58, 0.3);
+  border-radius: 8px;
+  color: var(--r-error);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.reservation__submit-error strong {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.reservation__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.reservation__honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.reservation__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.reservation__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.reservation__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--r-green);
+}
+
+.reservation__label-icon {
+  color: var(--r-gold);
+}
+
+.reservation__required {
+  color: var(--r-gold);
+}
+
+.reservation__optional {
+  font-weight: 300;
+  font-size: 0.74rem;
+  color: var(--r-muted);
+}
+
+.reservation__input,
+.reservation__textarea {
+  width: 100%;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: var(--r-green);
+  background-color: var(--r-ivory);
+  border: 1.5px solid rgba(38, 61, 50, 0.18);
+  border-radius: 6px;
+  padding: 0.75rem 0.95rem;
+  transition:
+    border-color     var(--r-transition),
+    box-shadow       var(--r-transition),
+    background-color var(--r-transition);
+}
+
+.reservation__textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.reservation__input::placeholder,
+.reservation__textarea::placeholder {
+  color: rgba(92, 82, 71, 0.55);
+}
+
+.reservation__input:focus,
+.reservation__textarea:focus {
+  outline: none;
+  border-color: var(--r-gold);
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(196, 154, 98, 0.18);
+}
+
+.reservation__input--error {
+  border-color: var(--r-error);
+}
+
+.reservation__error {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--r-error);
+}
+
+.reservation__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.9rem 2rem;
+  border-radius: 3px;
+  border: 1.5px solid var(--r-green);
+  background-color: var(--r-green);
+  color: var(--r-ivory);
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(38, 61, 50, 0.2);
+  transition:
+    background-color var(--r-transition),
+    color            var(--r-transition),
+    transform        var(--r-transition),
+    box-shadow       var(--r-transition);
+}
+
+.reservation__submit:hover:not(:disabled) {
+  background-color: transparent;
+  color: var(--r-green);
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+
+.reservation__submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.reservation__submit:focus-visible {
+  outline: 2px solid var(--r-gold);
+  outline-offset: 3px;
+}
+
+/* ══════════════════════════════════════
+   Reduced Motion
+══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .reservation__submit {
+    transition: none;
+  }
+
+  .reservation__submit:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Tablet (≤ 1024px)
+══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .reservation {
+    padding: 5rem 3rem 3.5rem;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Mobile (≤ 768px)
+══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .reservation {
+    padding: 4rem 1.5rem 3rem;
+  }
+
+  .reservation__card {
+    padding: 1.5rem;
+  }
+
+  .reservation__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reservation__submit {
+    width: 100%;
+  }
+}

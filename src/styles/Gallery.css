@@ -1,0 +1,246 @@
+/* ======================================================
+   Gallery Section Styles
+   Ceylon Bloom Café
+   ------------------------------------------------------
+   Design system — consistent with Navbar, Hero, About & Menu:
+     --g-ivory     : warm ivory bg       #F6F1E8
+     --g-green     : forest green        #263D32
+     --g-gold      : muted gold          #C49A62
+     --g-muted     : body text           #5C5247
+     --g-border    : subtle border       rgba(38, 61, 50, 0.12)
+   ====================================================== */
+
+.gallery {
+  --g-ivory:      #F6F1E8;
+  --g-green:      #263D32;
+  --g-gold:       #C49A62;
+  --g-muted:      #5C5247;
+  --g-border:     rgba(38, 61, 50, 0.12);
+  --g-transition: 0.35s ease;
+
+  background-color: var(--g-ivory);
+  padding: 6.5rem 6rem 7rem;
+  position: relative;
+}
+
+/* ══════════════════════════════════════
+   Header
+══════════════════════════════════════ */
+.gallery__header {
+  max-width: 640px;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.gallery__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--g-gold);
+}
+
+.gallery__eyebrow-line {
+  display: inline-block;
+  width: 2rem;
+  height: 1.5px;
+  background-color: var(--g-gold);
+  border-radius: 2px;
+}
+
+.gallery__heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.1rem, 3.6vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--g-green);
+  letter-spacing: -0.01em;
+}
+
+.gallery__heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--g-gold);
+}
+
+.gallery__description {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--g-muted);
+  max-width: 50ch;
+}
+
+/* ══════════════════════════════════════
+   Photo Grid — 4 columns desktop
+   Featured items span 2 columns for
+   editorial visual rhythm
+══════════════════════════════════════ */
+.gallery__grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 260px;
+  gap: 1.25rem;
+}
+
+.gallery__item {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--g-border);
+  background-color: #EAE2D3;
+  box-shadow: 0 10px 28px rgba(38, 61, 50, 0.06);
+  transition:
+    transform    var(--g-transition),
+    box-shadow   var(--g-transition),
+    border-color var(--g-transition);
+}
+
+.gallery__item--featured {
+  grid-column: span 2;
+}
+
+.gallery__item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(196, 154, 98, 0.55);
+  box-shadow: 0 18px 40px rgba(38, 61, 50, 0.14);
+}
+
+/* Consistent cropping */
+.gallery__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.65s ease;
+}
+
+.gallery__item:hover .gallery__image {
+  transform: scale(1.06);
+}
+
+/* Subtle gradient caption overlay */
+.gallery__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  padding: 1.25rem;
+  background: linear-gradient(
+    to top,
+    rgba(27, 46, 37, 0.82) 0%,
+    rgba(27, 46, 37, 0.25) 45%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity var(--g-transition);
+}
+
+.gallery__item:hover .gallery__overlay {
+  opacity: 1;
+}
+
+.gallery__category {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--g-gold);
+}
+
+.gallery__caption {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--g-ivory);
+  line-height: 1.3;
+}
+
+/* ══════════════════════════════════════
+   Reduced Motion
+══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .gallery__item,
+  .gallery__image,
+  .gallery__overlay {
+    transition: none;
+  }
+
+  .gallery__item:hover,
+  .gallery__item:hover .gallery__image {
+    transform: none;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Tablet (≤ 1024px)
+   Two-column grid
+══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .gallery {
+    padding: 5rem 3rem 5.5rem;
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 240px;
+    gap: 1.15rem;
+  }
+
+  .gallery__item--featured {
+    grid-column: span 1;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Mobile (≤ 768px)
+   Two columns on wider phones,
+   overlays visible gently for touch
+══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .gallery {
+    padding: 4rem 1.5rem 4.5rem;
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 190px;
+    gap: 0.9rem;
+  }
+
+  .gallery__overlay {
+    opacity: 1;
+    padding: 0.85rem;
+  }
+
+  .gallery__caption {
+    font-size: 0.95rem;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Small phones (≤ 480px)
+   Single-column layout
+══════════════════════════════════════ */
+@media (max-width: 480px) {
+  .gallery__grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 230px;
+    gap: 1rem;
+  }
+}

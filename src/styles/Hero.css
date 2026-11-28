@@ -1,0 +1,383 @@
+/* ======================================================
+   Hero Section Styles
+   Ceylon Bloom Café
+   ------------------------------------------------------
+   Palette
+     --h-ivory    : warm ivory bg       #F6F1E8
+     --h-green    : forest green        #263D32
+     --h-gold     : muted gold          #C49A62
+     --h-gold-lt  : lighter gold tint   #D9B98A
+     --h-muted    : body text           #5C5247
+   ====================================================== */
+
+/* ── Google Fonts import (Playfair Display + Poppins) ── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ── Component-scoped tokens ── */
+.hero {
+  --h-ivory:      #F6F1E8;
+  --h-green:      #263D32;
+  --h-gold:       #C49A62;
+  --h-gold-lt:    #D9B98A;
+  --h-muted:      #5C5247;
+  --h-transition: 0.32s ease;
+}
+
+/* ══════════════════════════════════════
+   Section — two-column grid
+══════════════════════════════════════ */
+.hero {
+  background-color: var(--h-ivory);
+  min-height: calc(100vh - 72px);   /* fill viewport below sticky navbar */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  padding: 5rem 6rem;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Soft radial glow — purely decorative background warmth */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: -5%;
+  width: 55%;
+  height: 80%;
+  background: radial-gradient(ellipse at center, rgba(196, 154, 98, 0.10) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ══════════════════════════════════════
+   Left Column — text content
+══════════════════════════════════════ */
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+
+  /* ── Entrance animation ── */
+  animation: heroFadeUp 0.8s ease both;
+  animation-delay: 0.1s;
+}
+
+/* ── Eyebrow / intro label ── */
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--h-gold);
+}
+
+.hero__eyebrow-line {
+  display: inline-block;
+  width: 2.5rem;
+  height: 1.5px;
+  background-color: var(--h-gold);
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+/* ── Main heading ── */
+.hero__heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.6rem, 4.5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--h-green);
+  letter-spacing: -0.01em;
+}
+
+/* Italic "of Calm." in gold */
+.hero__heading em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--h-gold);
+}
+
+/* ── Description paragraph ── */
+.hero__description {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--h-muted);
+  max-width: 42ch;
+}
+
+/* ── Action buttons group ── */
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Shared button base */
+.hero__btn {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.85rem 2rem;
+  border-radius: 3px;
+  border: 1.5px solid transparent;
+  white-space: nowrap;
+  transition:
+    background-color var(--h-transition),
+    color var(--h-transition),
+    border-color var(--h-transition),
+    transform var(--h-transition),
+    box-shadow var(--h-transition);
+}
+
+.hero__btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero__btn:active {
+  transform: translateY(0);
+}
+
+.hero__btn:focus-visible {
+  outline: 2px solid var(--h-gold);
+  outline-offset: 3px;
+}
+
+/* Primary — solid green */
+.hero__btn--primary {
+  background-color: var(--h-green);
+  color: var(--h-ivory);
+  border-color: var(--h-green);
+  box-shadow: 0 4px 16px rgba(38, 61, 50, 0.20);
+}
+
+.hero__btn--primary:hover {
+  background-color: #1b2e25;
+  border-color: #1b2e25;
+  box-shadow: 0 6px 24px rgba(38, 61, 50, 0.28);
+}
+
+/* Secondary — ghost / outlined */
+.hero__btn--secondary {
+  background-color: transparent;
+  color: var(--h-green);
+  border-color: var(--h-green);
+}
+
+.hero__btn--secondary:hover {
+  background-color: var(--h-green);
+  color: var(--h-ivory);
+  box-shadow: 0 4px 16px rgba(38, 61, 50, 0.16);
+}
+
+/* ── Origin label ── */
+.hero__origin {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--h-gold);
+  margin-top: 0.25rem;
+}
+
+.hero__origin-dot {
+  font-size: 0.55rem;
+  opacity: 0.75;
+}
+
+/* ══════════════════════════════════════
+   Right Column — image
+══════════════════════════════════════ */
+.hero__image-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* Entrance animation — delayed slightly after text */
+  animation: heroFadeUp 0.9s ease both;
+  animation-delay: 0.3s;
+}
+
+/* Decorative outer frame */
+.hero__image-frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  border-radius: 220px 220px 180px 180px;   /* pill / arch top */
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(38, 61, 50, 0.16),
+    0  8px 20px rgba(38, 61, 50, 0.10);
+  aspect-ratio: 4 / 5;
+}
+
+/* Actual photo */
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.hero__image-frame:hover .hero__image {
+  transform: scale(1.03);
+}
+
+/* Gold corner accent — decorative square offset behind the frame */
+.hero__image-accent {
+  position: absolute;
+  bottom: -16px;
+  right: -16px;
+  width: 55%;
+  height: 55%;
+  border: 2px solid var(--h-gold-lt);
+  border-radius: 180px 0 120px 0;
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ══════════════════════════════════════
+   Entrance Animations
+══════════════════════════════════════ */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced-motion OS preference */
+@media (prefers-reduced-motion: reduce) {
+  .hero__content,
+  .hero__image-wrapper {
+    animation: none;
+  }
+
+  .hero__image-frame:hover .hero__image {
+    transform: none;
+  }
+
+  .hero__btn:hover {
+    transform: none;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Tablet (≤ 1024px)
+══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 4rem 3rem;
+    gap: 3rem;
+  }
+
+  .hero__heading {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+  }
+
+  .hero__image-frame {
+    max-width: 400px;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Mobile (≤ 768px)
+   Stack: image first, then text below
+══════════════════════════════════════ */
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    padding: 2.5rem 1.5rem 3.5rem;
+    gap: 2.5rem;
+    min-height: auto;
+    text-align: center;
+  }
+
+  /* Image moves to top on mobile */
+  .hero__image-wrapper {
+    order: -1;
+  }
+
+  .hero__image-frame {
+    max-width: 300px;
+    margin: 0 auto;
+    border-radius: 150px 150px 120px 120px;
+    aspect-ratio: 3 / 4;
+  }
+
+  .hero__image-accent {
+    display: none;   /* hide decorative accent on mobile — too cramped */
+  }
+
+  .hero__eyebrow {
+    justify-content: center;
+  }
+
+  .hero__description {
+    max-width: 100%;
+    font-size: 0.95rem;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.75rem;
+  }
+
+  .hero__origin {
+    justify-content: center;
+  }
+}
+
+/* ══════════════════════════════════════
+   Responsive — Small phones (≤ 420px)
+══════════════════════════════════════ */
+@media (max-width: 420px) {
+  .hero {
+    padding: 2rem 1.25rem 3rem;
+  }
+
+  .hero__image-frame {
+    max-width: 260px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__btn {
+    text-align: center;
+  }
+}
