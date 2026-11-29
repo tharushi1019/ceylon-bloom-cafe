@@ -299,6 +299,47 @@
   outline-offset: 3px;
 }
 
+/* ── Demo mode notice (replaces live reservation__notice) ── */
+.reservation__demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem 1.05rem;
+  background-color: rgba(38, 61, 50, 0.07);
+  border-left: 3px solid var(--r-green);
+  border-radius: 0 6px 6px 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--r-muted);
+}
+
+.reservation__demo-notice code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  background-color: rgba(38, 61, 50, 0.08);
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  color: var(--r-green);
+}
+
+/* ── Demo mode: submit replacement note ── */
+.reservation__demo-submit-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--r-muted);
+  padding: 0.65rem 1rem;
+  border: 1px dashed rgba(38, 61, 50, 0.22);
+  border-radius: 4px;
+  background-color: rgba(38, 61, 50, 0.04);
+  align-self: flex-start;
+}
+
 /* ══════════════════════════════════════
    Reduced Motion
 ══════════════════════════════════════ */

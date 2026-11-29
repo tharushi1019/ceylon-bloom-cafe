@@ -8,13 +8,16 @@ import {
   Send,
   CheckCircle2,
   AlertCircle,
+  Info,
 } from 'lucide-react'
+import { BUSINESS } from '../config/businessInfo'
 import '../styles/Contact.css'
 
 /* ─────────────────────────────────────────────────────
    Contact Section — Ceylon Bloom Café
-   Editable placeholder contact details and Netlify Forms
-   submission handling.
+   All business details are sourced from businessInfo.js.
+   Set isDemo: false there and fill in real values when
+   the café is ready to go live.
 ───────────────────────────────────────────────────── */
 
 const INITIAL_FORM = {
@@ -77,16 +80,16 @@ function Contact() {
       })
     }
 
-    if (submitted) {
-      setSubmitted(false)
-    }
-    if (submitError) {
-      setSubmitError('')
-    }
+    if (submitted) setSubmitted(false)
+    if (submitError) setSubmitError('')
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+
+    /* Demo mode — block all network requests and data collection */
+    if (BUSINESS.isDemo) return
+
     const validationErrors = validate(formData)
 
     if (Object.keys(validationErrors).length > 0) {
@@ -128,6 +131,12 @@ function Contact() {
     }
   }
 
+  /* ── Derived flags from centralised config ── */
+  const { address, phone, email, hours, social, isDemo, demoNotice } = BUSINESS
+
+  /* Only show social links that have a real URL configured */
+  const activeSocials = Object.values(social).filter((s) => s.href)
+
   return (
     <section
       className="contact"
@@ -159,97 +168,97 @@ function Contact() {
         <div className="contact__info-col">
           <div className="contact__card">
             <h3 className="contact__card-title">Visit &amp; Connect</h3>
-            <p className="contact__placeholder-note">
-              Replace the placeholder details below with your actual café
-              information before publishing.
-            </p>
 
             <ul className="contact__details" aria-label="Café contact details">
+              {/* Address */}
               <li className="contact__detail">
                 <span className="contact__icon-box" aria-hidden="true">
                   <MapPin size={18} />
                 </span>
                 <div>
-                  <span className="contact__detail-label">
-                    Address (Editable Placeholder)
-                  </span>
-                  <p className="contact__detail-value">
-                    [Your Street Address], [City / Neighbourhood], Sri Lanka
-                  </p>
+                  <span className="contact__detail-label">Address</span>
+                  <p className="contact__detail-value">{address.display}</p>
                 </div>
               </li>
 
+              {/* Phone */}
               <li className="contact__detail">
                 <span className="contact__icon-box" aria-hidden="true">
                   <Phone size={18} />
                 </span>
                 <div>
-                  <span className="contact__detail-label">
-                    Phone (Editable Placeholder)
-                  </span>
-                  <p className="contact__detail-value">
-                    +94 XX XXX XXXX
-                  </p>
+                  <span className="contact__detail-label">Phone</span>
+                  {phone.href ? (
+                    <a href={phone.href} className="contact__detail-link">
+                      {phone.display}
+                    </a>
+                  ) : (
+                    <p className="contact__detail-value">{phone.display}</p>
+                  )}
                 </div>
               </li>
 
+              {/* Email */}
               <li className="contact__detail">
                 <span className="contact__icon-box" aria-hidden="true">
                   <Mail size={18} />
                 </span>
                 <div>
-                  <span className="contact__detail-label">
-                    Email (Editable Placeholder)
-                  </span>
-                  <p className="contact__detail-value">
-                    hello@your-cafe-domain.example
-                  </p>
+                  <span className="contact__detail-label">Email</span>
+                  {email.href ? (
+                    <a href={email.href} className="contact__detail-link">
+                      {email.display}
+                    </a>
+                  ) : (
+                    <p className="contact__detail-value">{email.display}</p>
+                  )}
                 </div>
               </li>
 
+              {/* Opening Hours */}
               <li className="contact__detail">
                 <span className="contact__icon-box" aria-hidden="true">
                   <Clock size={18} />
                 </span>
                 <div>
-                  <span className="contact__detail-label">
-                    Opening Hours (Sample Hours)
-                  </span>
-                  <p className="contact__detail-value">
-                    Mon – Fri: 7:30 AM – 8:00 PM
-                    <br />
-                    Sat – Sun: 8:00 AM – 9:30 PM
-                  </p>
+                  <span className="contact__detail-label">Opening Hours</span>
+                  {hours.available && hours.schedule.length > 0 ? (
+                    <p className="contact__detail-value">
+                      {hours.schedule.map((h, i) => (
+                        <React.Fragment key={i}>
+                          {h.days}: {h.time}
+                          {i < hours.schedule.length - 1 && <br />}
+                        </React.Fragment>
+                      ))}
+                    </p>
+                  ) : (
+                    <p className="contact__detail-value">{hours.display}</p>
+                  )}
                 </div>
               </li>
             </ul>
 
-            {/* Social Links */}
-            <div className="contact__socials">
-              <span className="contact__socials-label">
-                Follow Us (Placeholder Links)
-              </span>
-              <div className="contact__social-links">
-                <a
-                  href="#contact"
-                  className="contact__social-link"
-                  aria-label="Instagram placeholder link"
-                  title="Placeholder link — replace with your Instagram URL"
-                >
-                  <ExternalLink size={16} aria-hidden="true" />
-                  <span>Instagram</span>
-                </a>
-                <a
-                  href="#contact"
-                  className="contact__social-link"
-                  aria-label="Facebook placeholder link"
-                  title="Placeholder link — replace with your Facebook URL"
-                >
-                  <ExternalLink size={16} aria-hidden="true" />
-                  <span>Facebook</span>
-                </a>
+            {/* Social Links — only rendered when real URLs are configured */}
+            {activeSocials.length > 0 && (
+              <div className="contact__socials">
+                <span className="contact__socials-label">Follow Us</span>
+                <div className="contact__social-links">
+                  {activeSocials.map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      className="contact__social-link"
+                      aria-label={s.label}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <ExternalLink size={16} aria-hidden="true" />
+                      <span>{s.label}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Location / Map Placeholder */}
@@ -259,10 +268,10 @@ function Contact() {
             aria-label="Map location placeholder"
           >
             <MapPin className="contact__map-pin" size={28} aria-hidden="true" />
-            <p className="contact__map-title">Interactive Map Placeholder</p>
+            <p className="contact__map-title">Map Coming Soon</p>
             <p className="contact__map-text">
-              Embed your Google Maps or OpenStreetMap iframe here once your
-              café location is finalized.
+              An interactive map will appear here once the café location is
+              confirmed.
             </p>
           </div>
         </div>
@@ -297,6 +306,20 @@ function Contact() {
 
             <h3 className="contact__card-title">Send Us a Message</h3>
 
+            {/* Demo banner */}
+            {isDemo && (
+              <div className="contact__demo-banner" role="note">
+                <Info size={15} aria-hidden="true" className="contact__demo-icon" />
+                <span>
+                  <strong>Portfolio demonstration.</strong> This contact form
+                  showcases the layout and Netlify Forms integration. Because
+                  Ceylon Bloom Café is a fictional concept, form inputs are
+                  illustrative only and no personal data is collected or
+                  transmitted.
+                </span>
+              </div>
+            )}
+
             {submitted && (
               <div
                 className="contact__success"
@@ -305,10 +328,10 @@ function Contact() {
               >
                 <CheckCircle2 size={20} aria-hidden="true" />
                 <div>
-                  <strong>Thank you for reaching out!</strong>
+                  <strong>Message received!</strong>
                   <p>
-                    Your message has been received. Our team will get back to
-                    you as soon as possible.
+                    Thank you for your interest in Ceylon Bloom Café. This is a
+                    portfolio project, so no real response will follow.
                   </p>
                 </div>
               </div>
@@ -332,10 +355,12 @@ function Contact() {
                 id="contact-fullName"
                 name="fullName"
                 type="text"
-                className={`contact__input${errors.fullName ? ' contact__input--error' : ''}`}
+                className={`contact__input${errors.fullName ? ' contact__input--error' : ''}${isDemo ? ' contact__input--demo' : ''}`}
                 placeholder="Your full name"
                 value={formData.fullName}
-                onChange={handleChange}
+                onChange={isDemo ? undefined : handleChange}
+                readOnly={isDemo}
+                tabIndex={isDemo ? -1 : undefined}
                 aria-invalid={Boolean(errors.fullName)}
                 aria-describedby={errors.fullName ? 'error-fullName' : undefined}
                 required
@@ -355,10 +380,12 @@ function Contact() {
                 id="contact-email"
                 name="email"
                 type="email"
-                className={`contact__input${errors.email ? ' contact__input--error' : ''}`}
+                className={`contact__input${errors.email ? ' contact__input--error' : ''}${isDemo ? ' contact__input--demo' : ''}`}
                 placeholder="you@example.com"
                 value={formData.email}
-                onChange={handleChange}
+                onChange={isDemo ? undefined : handleChange}
+                readOnly={isDemo}
+                tabIndex={isDemo ? -1 : undefined}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? 'error-email' : undefined}
                 required
@@ -378,10 +405,12 @@ function Contact() {
                 id="contact-subject"
                 name="subject"
                 type="text"
-                className={`contact__input${errors.subject ? ' contact__input--error' : ''}`}
+                className={`contact__input${errors.subject ? ' contact__input--error' : ''}${isDemo ? ' contact__input--demo' : ''}`}
                 placeholder="Table inquiry, feedback, or private event"
                 value={formData.subject}
-                onChange={handleChange}
+                onChange={isDemo ? undefined : handleChange}
+                readOnly={isDemo}
+                tabIndex={isDemo ? -1 : undefined}
                 aria-invalid={Boolean(errors.subject)}
                 aria-describedby={errors.subject ? 'error-subject' : undefined}
                 required
@@ -401,10 +430,12 @@ function Contact() {
                 id="contact-message"
                 name="message"
                 rows="5"
-                className={`contact__textarea${errors.message ? ' contact__input--error' : ''}`}
+                className={`contact__textarea${errors.message ? ' contact__input--error' : ''}${isDemo ? ' contact__input--demo' : ''}`}
                 placeholder="Share your message with us..."
                 value={formData.message}
-                onChange={handleChange}
+                onChange={isDemo ? undefined : handleChange}
+                readOnly={isDemo}
+                tabIndex={isDemo ? -1 : undefined}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'error-message' : undefined}
                 required
@@ -416,14 +447,27 @@ function Contact() {
               )}
             </div>
 
-            <button
-              type="submit"
-              className="contact__submit"
-              disabled={isSubmitting}
-            >
-              <Send size={16} aria-hidden="true" />
-              <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
-            </button>
+            {/* Submit button — hidden in demo mode; replaced with info note */}
+            {!isDemo && (
+              <button
+                type="submit"
+                className="contact__submit"
+                disabled={isSubmitting}
+              >
+                <Send size={16} aria-hidden="true" />
+                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+              </button>
+            )}
+
+            {isDemo && (
+              <p className="contact__demo-submit-note">
+                <Info size={14} aria-hidden="true" />
+                <span>
+                  Submit button disabled in demo mode — no data is collected or
+                  transmitted.
+                </span>
+              </p>
+            )}
           </form>
         </div>
       </div>

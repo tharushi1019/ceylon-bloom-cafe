@@ -8,12 +8,13 @@ import {
   ExternalLink,
   ArrowUp,
 } from 'lucide-react'
+import { BUSINESS } from '../config/businessInfo'
 import '../styles/Footer.css'
 
 /* ─────────────────────────────────────────────────────
    Footer Component — Ceylon Bloom Café
-   Uses editable placeholder contact details and
-   sample opening hours matching the Contact section.
+   All contact details are sourced from businessInfo.js.
+   Set isDemo: false and fill in real values to go live.
 ───────────────────────────────────────────────────── */
 
 const QUICK_LINKS = [
@@ -26,9 +27,21 @@ const QUICK_LINKS = [
 
 function Footer() {
   const currentYear = new Date().getFullYear()
+  const { address, phone, email, hours, social, isDemo, demoNotice } = BUSINESS
+
+  /* Only render social links that have a real URL */
+  const activeSocials = Object.values(social).filter((s) => s.href)
 
   return (
     <footer className="footer" role="contentinfo">
+
+      {/* ── Portfolio Demo Notice Banner ── */}
+      {isDemo && (
+        <div className="footer__demo-notice" role="note">
+          <span className="footer__demo-notice-text">{demoNotice}</span>
+        </div>
+      )}
+
       <div className="footer__container">
         {/* ── Column 1: Brand & Socials ── */}
         <div className="footer__brand">
@@ -43,36 +56,29 @@ function Footer() {
             </span>
           </a>
 
-          <p className="footer__tagline">
-            Thoughtfully crafted coffee, fragrant Ceylon teas, and freshly baked
-            treats served with warm Sri Lankan hospitality.
-          </p>
+          <p className="footer__tagline">{BUSINESS.tagline}</p>
 
-          <div className="footer__socials">
-            <span className="footer__socials-label">
-              Socials (Placeholder Links)
-            </span>
-            <div className="footer__social-links">
-              <a
-                href="#contact"
-                className="footer__social-link"
-                aria-label="Instagram placeholder link"
-                title="Placeholder link — replace with your Instagram URL"
-              >
-                <ExternalLink size={15} aria-hidden="true" />
-                <span>Instagram</span>
-              </a>
-              <a
-                href="#contact"
-                className="footer__social-link"
-                aria-label="Facebook placeholder link"
-                title="Placeholder link — replace with your Facebook URL"
-              >
-                <ExternalLink size={15} aria-hidden="true" />
-                <span>Facebook</span>
-              </a>
+          {/* Social links — only rendered when real URLs are configured */}
+          {activeSocials.length > 0 && (
+            <div className="footer__socials">
+              <span className="footer__socials-label">Follow Us</span>
+              <div className="footer__social-links">
+                {activeSocials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    className="footer__social-link"
+                    aria-label={s.label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <ExternalLink size={15} aria-hidden="true" />
+                    <span>{s.label}</span>
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {/* ── Column 2: Quick Navigation ── */}
@@ -89,51 +95,57 @@ function Footer() {
           </ul>
         </nav>
 
-        {/* ── Column 3: Contact Placeholders ── */}
+        {/* ── Column 3: Contact Info ── */}
         <div className="footer__contact">
-          <h3 className="footer__heading">Contact (Placeholders)</h3>
+          <h3 className="footer__heading">Contact</h3>
           <address className="footer__address">
             <div className="footer__info-item">
               <MapPin size={16} className="footer__info-icon" aria-hidden="true" />
-              <span>[Your Street Address], [City / Neighbourhood], Sri Lanka</span>
+              <span>{address.display}</span>
             </div>
+
             <div className="footer__info-item">
               <Phone size={16} className="footer__info-icon" aria-hidden="true" />
-              <a href="tel:+94000000000" className="footer__inline-link">
-                +94 XX XXX XXXX
-              </a>
+              {phone.href ? (
+                <a href={phone.href} className="footer__inline-link">
+                  {phone.display}
+                </a>
+              ) : (
+                <span>{phone.display}</span>
+              )}
             </div>
+
             <div className="footer__info-item">
               <Mail size={16} className="footer__info-icon" aria-hidden="true" />
-              <a
-                href="mailto:hello@your-cafe-domain.example"
-                className="footer__inline-link"
-              >
-                hello@your-cafe-domain.example
-              </a>
+              {email.href ? (
+                <a href={email.href} className="footer__inline-link">
+                  {email.display}
+                </a>
+              ) : (
+                <span>{email.display}</span>
+              )}
             </div>
           </address>
         </div>
 
-        {/* ── Column 4: Sample Opening Hours ── */}
+        {/* ── Column 4: Opening Hours ── */}
         <div className="footer__hours">
-          <h3 className="footer__heading">Hours (Sample)</h3>
-          <ul className="footer__hours-list">
-            <li className="footer__hours-item">
-              <Clock size={16} className="footer__info-icon" aria-hidden="true" />
-              <div>
-                <span className="footer__hours-days">Mon – Fri</span>
-                <span className="footer__hours-time">7:30 AM – 8:00 PM</span>
-              </div>
-            </li>
-            <li className="footer__hours-item">
-              <Clock size={16} className="footer__info-icon" aria-hidden="true" />
-              <div>
-                <span className="footer__hours-days">Sat – Sun</span>
-                <span className="footer__hours-time">8:00 AM – 9:30 PM</span>
-              </div>
-            </li>
-          </ul>
+          <h3 className="footer__heading">Hours</h3>
+          {hours.available && hours.schedule.length > 0 ? (
+            <ul className="footer__hours-list">
+              {hours.schedule.map((h, i) => (
+                <li key={i} className="footer__hours-item">
+                  <Clock size={16} className="footer__info-icon" aria-hidden="true" />
+                  <div>
+                    <span className="footer__hours-days">{h.days}</span>
+                    <span className="footer__hours-time">{h.time}</span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="footer__hours-tba">{hours.display}</p>
+          )}
         </div>
       </div>
 

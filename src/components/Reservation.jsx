@@ -8,11 +8,15 @@ import {
   AlertCircle,
   Info,
 } from 'lucide-react'
+import { BUSINESS } from '../config/businessInfo'
 import '../styles/Reservation.css'
 
 /* ─────────────────────────────────────────────────────
    Reservation Section — Ceylon Bloom Café
-   Submits a table reservation request via Netlify Forms.
+   When BUSINESS.isDemo is true the form renders as a
+   visual demonstration only. The submit button is
+   replaced with an informational notice and no personal
+   data is transmitted.
 ───────────────────────────────────────────────────── */
 
 const TIME_SLOTS = [
@@ -66,6 +70,7 @@ function Reservation() {
   const [submitted, setSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState('')
 
+  const { isDemo } = BUSINESS
   const todayStr = getTodayDateString()
 
   const validate = (data) => {
@@ -119,6 +124,9 @@ function Reservation() {
     if (submitError) setSubmitError('')
   }
 
+  /* In demo mode the submit button is hidden — this handler
+     is never reached, but kept for completeness when isDemo
+     is switched to false for a real deployment. */
   const handleSubmit = async (e) => {
     e.preventDefault()
     const validationErrors = validate(formData)
@@ -189,14 +197,31 @@ function Reservation() {
 
       {/* ── Reservation Form Card ── */}
       <div className="reservation__card">
-        <div className="reservation__notice" role="note">
-          <Info size={17} aria-hidden="true" className="reservation__notice-icon" />
-          <span>
-            Submitting this form sends a <strong>reservation request</strong>.
-            Your table is confirmed once a member of our café team replies via
-            email or phone.
-          </span>
-        </div>
+
+        {/* Demo mode notice — replaces the live form notice */}
+        {isDemo ? (
+          <div className="reservation__demo-notice" role="note">
+            <Info size={17} aria-hidden="true" className="reservation__notice-icon" />
+            <span>
+              <strong>Portfolio demonstration.</strong> This reservation form
+              showcases a real booking UI and client-side validation. Because
+              Ceylon Bloom Café is a fictional concept, the form does not
+              transmit any personal data. Set{' '}
+              <code>isDemo: false</code> in{' '}
+              <code>businessInfo.js</code> to activate live Netlify form
+              submissions for a real deployment.
+            </span>
+          </div>
+        ) : (
+          <div className="reservation__notice" role="note">
+            <Info size={17} aria-hidden="true" className="reservation__notice-icon" />
+            <span>
+              Submitting this form sends a <strong>reservation request</strong>.
+              Your table is confirmed once a member of our café team replies via
+              email or phone.
+            </span>
+          </div>
+        )}
 
         {submitted && (
           <div
@@ -422,14 +447,28 @@ function Reservation() {
             />
           </div>
 
-          <button
-            type="submit"
-            className="reservation__submit"
-            disabled={isSubmitting}
-          >
-            <Send size={16} aria-hidden="true" />
-            <span>{isSubmitting ? 'Sending Request...' : 'Request Table'}</span>
-          </button>
+          {/* Submit button — hidden in demo mode to prevent data collection */}
+          {!isDemo && (
+            <button
+              type="submit"
+              className="reservation__submit"
+              disabled={isSubmitting}
+            >
+              <Send size={16} aria-hidden="true" />
+              <span>{isSubmitting ? 'Sending Request...' : 'Request Table'}</span>
+            </button>
+          )}
+
+          {/* Demo mode: replace submit with an informational label */}
+          {isDemo && (
+            <p className="reservation__demo-submit-note">
+              <Info size={14} aria-hidden="true" />
+              <span>
+                Submit button disabled in demo mode — no data is collected or
+                transmitted.
+              </span>
+            </p>
+          )}
         </form>
       </div>
     </section>

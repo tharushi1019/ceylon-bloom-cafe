@@ -238,6 +238,25 @@
   outline-offset: 2px;
 }
 
+/* Detail link (clickable phone / email) */
+.contact__detail-link {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--c-gold);
+  transition: color var(--c-transition);
+}
+
+.contact__detail-link:hover {
+  color: var(--c-green);
+}
+
+.contact__detail-link:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 2px;
+}
+
 /* Map Placeholder */
 .contact__map-placeholder {
   background-color: rgba(38, 61, 50, 0.04);
@@ -451,6 +470,38 @@
 .contact__submit:focus-visible {
   outline: 2px solid var(--c-gold);
   outline-offset: 3px;
+}
+
+/* Demo mode: read-only field tint */
+.contact__input--demo,
+.contact__textarea.contact__input--demo {
+  background-color: rgba(38, 61, 50, 0.04);
+  color: rgba(92, 82, 71, 0.65);
+  cursor: default;
+  border-color: rgba(38, 61, 50, 0.1);
+}
+
+.contact__input--demo:focus,
+.contact__textarea.contact__input--demo:focus {
+  border-color: rgba(38, 61, 50, 0.1);
+  box-shadow: none;
+  background-color: rgba(38, 61, 50, 0.04);
+}
+
+/* Demo mode: submit replacement note */
+.contact__demo-submit-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--c-muted);
+  padding: 0.65rem 1rem;
+  border: 1px dashed rgba(38, 61, 50, 0.22);
+  border-radius: 4px;
+  background-color: rgba(38, 61, 50, 0.04);
+  align-self: flex-start;
 }
 
 /* ══════════════════════════════════════
